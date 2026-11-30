@@ -899,8 +899,21 @@ function normalizeAnswer(value){
   s=s.replace(/^(?:答案(?:是|為)?|我算出來是|我覺得是|應該是|結果是|答)[：:]?/,'');
   s=s.replace(/^(?:上午|早上|晚上|下午)/,'');
   s=s.replace(/：/g,':').replace(/[，。！？、；;\s]/g,'');
-  const number='[零〇一二兩三四五六七八九十百千\\d]+';
-  const colonTime=s.match(new RegExp('^('+number+'):(\\d{1,2})
+  const colonTime=s.match(/^([零〇一二兩三四五六七八九十百千\d]+):(\d{1,2})$/);
+  if(colonTime){
+    const hour=Number(chineseNumberToArabic(colonTime[1]));
+    const minute=Number(colonTime[2]);
+    if(Number.isInteger(hour)&&hour>=0&&hour<=23&&minute>=0&&minute<=59)return hour+':'+String(minute).padStart(2,'0');
+  }
+  const chineseTime=s.match(/^([零〇一二兩三四五六七八九十百千\d]+)(?:點|時)(?:(半)|(整)|([零〇一二兩三四五六七八九十百千\d]+)(?:分)?)?$/);
+  if(chineseTime){
+    const hour=Number(chineseNumberToArabic(chineseTime[1]));
+    const minute=chineseTime[2]?30:chineseTime[3]?0:chineseTime[4]?Number(chineseNumberToArabic(chineseTime[4])):0;
+    if(Number.isInteger(hour)&&hour>=0&&hour<=23&&minute>=0&&minute<=59)return hour+':'+String(minute).padStart(2,'0');
+  }
+  s=s.replace(/(公分|厘米|公尺|公里|分鐘|小時|點鐘|點|時|元|顆|個|張|本|人|趟|頁|分|天)$/,'');
+  return chineseNumberToArabic(s);
+}
 function textAnswerIsCorrect(q,value){
   const got=normalizeAnswer(value);if(!got)return false;
   const accepted=[...(Array.isArray(q.answer)?q.answer:[q.answer]),...(q.accepted||[])].filter(v=>v!==undefined&&v!==null).map(normalizeAnswer);
