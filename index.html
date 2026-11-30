@@ -268,7 +268,7 @@ const BANK = {
   language: [
     {id:'l1',level:1,skill:'句型觀察',title:'句子換裝師',prompt:'哪一句和「小兔在草地上開心地跳舞。」的句型最接近？',type:'choice',options:['哥哥在公園裡快樂地跑步。','小狗非常可愛。','我喜歡吃蘋果。','天空藍藍的。'],answer:0,hint:'找找看，哪一句也有「誰、在哪裡、怎麼樣地做什麼」。',why:'「哥哥在公園裡快樂地跑步」和例句都有主角、地點、狀態及動作。'},
     {id:'l2',level:1,skill:'語意理解',title:'幫句子接下去',prompt:'「雖然天空下起大雨，＿＿＿＿。」哪一句接起來最合理？',type:'choice',options:['但是我們還是穿上雨衣去上學。','所以太陽變得更大。','因為地板是藍色的。'],answer:0,hint:'「雖然……」後面通常會接一個和前面有點相反、但仍然合理的情況。',why:'「雖然下雨」和「還是穿雨衣去上學」形成轉折，前後意思連得起來。'},
-    {id:'l3',level:1,skill:'句子排序',title:'句子排排站',prompt:'把下面的詞語排成一句通順的話。\n「花園裡／蝴蝶／飛來飛去／在」',type:'order',options:['蝴蝶','在','花園裡','飛來飛去'],answer:['蝴蝶','在','花園裡','飛來飛去'],hint:'先找出「誰」，再想「在哪裡」，最後想「做什麼」。',why:'句子可以排成「蝴蝶在花園裡飛來飛去。」先找主角，再安排地點和動作。'},
+    {id:'l3',level:1,skill:'句子排序',title:'句子排排站',prompt:'把下面的詞語排成一句通順的話。\n「花園裡／蝴蝶／飛來飛去／在」',type:'order',options:['蝴蝶','在','花園裡','飛來飛去'],answer:[0,1,2,3],hint:'先找出「誰」，再想「在哪裡」，最後想「做什麼」。',why:'句子可以排成「蝴蝶在花園裡飛來飛去。」先找主角，再安排地點和動作。'},
     {id:'l4',level:2,skill:'閱讀推論',title:'故事裡的小線索',prompt:'小安帶著水壺和帽子出門。走到操場時，他看到地上有很多水窪，還聽到屋簷滴滴答答。\n你覺得剛才最可能發生什麼事？',type:'choice',options:['剛下過雨。','剛下過雪。','剛發生地震。','有人在煮湯。'],answer:0,hint:'找找看，哪些線索和天氣有關？水窪、屋簷滴水可能是怎麼來的？',why:'地面有水窪、屋簷滴水，最合理的推論是剛下過雨。這是從線索推想，而不是只找題目直接寫出的答案。'},
     {id:'l5',level:1,skill:'詞語分類',title:'找出不一樣的一個',prompt:'下面哪一個和其他三個最不一樣？\n蘋果、香蕉、紅蘿蔔、葡萄',type:'choice',options:['蘋果','香蕉','紅蘿蔔','葡萄'],answer:2,hint:'想想看：哪些是水果？哪一個通常被當成蔬菜？',why:'蘋果、香蕉和葡萄都是水果；紅蘿蔔通常歸在蔬菜。分類時要先想清楚分類的標準。'},
     {id:'l6',level:2,skill:'句意比較',title:'哪句話說得更清楚？',prompt:'小美要表達「她先洗手，再吃點心」。哪一句最清楚？',type:'choice',options:['小美吃點心，然後洗手。','小美先洗手，再吃點心。','小美洗手，點心先吃。'],answer:1,hint:'注意「先」和「再」的順序。',why:'「先洗手，再吃點心」清楚表達事情發生的先後順序。'},
@@ -480,21 +480,21 @@ BANK.language.push(
  {id:'l22',level:1,skill:'詞語理解',title:'一蹦一跳',prompt:'「小兔一蹦一跳地回家。」這句話最接近哪個意思？',type:'choice',options:['小兔開心地跳著走。','小兔安靜地睡著了。','小兔慢慢地爬回家。','小兔躲在草叢裡。'],answer:0,hint:'想像小兔走路時，身體會做什麼動作。',why:'「一蹦一跳」表示跳著前進，常用來描寫輕快、有活力的樣子。'},
  {id:'l23',level:1,skill:'句意理解',title:'為什麼關窗戶？',prompt:'妹妹把窗戶關起來，因為外面的風很大。妹妹關窗戶最可能是為了什麼？',type:'choice',options:['不讓大風吹進屋裡。','讓更多風跑進屋裡。','想讓房間變得更黑。','想把窗戶變成門。'],answer:0,hint:'把「風很大」和「關窗戶」這兩件事連起來想。',why:'外面風大時關窗戶，可以減少風吹進室內。'},
  {id:'l24',level:1,skill:'標點判讀',title:'句尾放什麼？',prompt:'「哇，天空出現彩虹了＿＿」句尾最適合放哪個標點符號？',type:'choice',options:['。','？','！','、'],answer:2,hint:'這句話表達看到彩虹時驚喜的心情。',why:'帶有驚喜、感嘆語氣的句子，句尾適合用驚嘆號。'},
- {id:'l25',level:2,skill:'短文理解',title:'小花盆的變化',prompt:'小宇發現窗台上的土摸起來很乾，葉子也有點垂下來。他請爸爸一起澆水。隔天早上，葉子又挺起來了。\\n哪個說法最合理？',type:'choice',options:['植物可能因為得到水而恢復精神。','植物因為沒有陽光而變成塑膠。','葉子是被風吹到花盆裡的。','澆水讓植物立刻長出新的花朵。'],answer:0,hint:'比較澆水前和隔天早上的變化。',why:'土壤乾、葉子下垂，澆水後葉子恢復挺立，表示水分可能是影響植物狀態的原因。'},
- {id:'l26',level:2,skill:'短文主旨',title:'圖書館的小約定',prompt:'走進圖書館，大家輕輕說話、慢慢走路。看完的書要放回指定位置，也要小心翻頁，不要折破書角。\\n這段話主要想告訴我們什麼？',type:'choice',options:['在圖書館要安靜並愛惜書本。','圖書館裡不能借任何書。','看書時要把書頁折起來。','在圖書館要大聲聊天。'],answer:0,hint:'找出這段話裡反覆提醒大家注意的事情。',why:'文中提到輕聲、慢走、書本歸位和小心翻頁，重點是遵守圖書館禮貌並愛惜書本。'},
+ {id:'l25',level:2,skill:'短文理解',title:'小花盆的變化',prompt:'小宇發現窗台上的土摸起來很乾，葉子也有點垂下來。他請爸爸一起澆水。隔天早上，葉子又挺起來了。\n哪個說法最合理？',type:'choice',options:['植物可能因為得到水而恢復精神。','植物因為沒有陽光而變成塑膠。','葉子是被風吹到花盆裡的。','澆水讓植物立刻長出新的花朵。'],answer:0,hint:'比較澆水前和隔天早上的變化。',why:'土壤乾、葉子下垂，澆水後葉子恢復挺立，表示水分可能是影響植物狀態的原因。'},
+ {id:'l26',level:2,skill:'短文主旨',title:'圖書館的小約定',prompt:'走進圖書館，大家輕輕說話、慢慢走路。看完的書要放回指定位置，也要小心翻頁，不要折破書角。\n這段話主要想告訴我們什麼？',type:'choice',options:['在圖書館要安靜並愛惜書本。','圖書館裡不能借任何書。','看書時要把書頁折起來。','在圖書館要大聲聊天。'],answer:0,hint:'找出這段話裡反覆提醒大家注意的事情。',why:'文中提到輕聲、慢走、書本歸位和小心翻頁，重點是遵守圖書館禮貌並愛惜書本。'},
  {id:'l27',level:2,skill:'詞語語境',title:'這裡的「燙」是什麼意思？',prompt:'奶奶端來一碗熱湯，提醒小安：「小心，湯很燙！」這裡的「燙」最接近哪個意思？',type:'choice',options:['溫度很高，可能會讓人受傷。','味道很甜，像糖果一樣。','顏色很亮，像太陽一樣。','份量很多，快要裝不下。'],answer:0,hint:'想想看，喝湯前為什麼要先吹一吹。',why:'「燙」在這裡表示溫度很高，直接碰到可能會燙傷。'},
  {id:'l28',level:2,skill:'步驟理解',title:'做三明治的順序',prompt:'小安做三明治：先洗手，再在吐司上抹果醬，最後把另一片吐司蓋上。洗手之後，他要做什麼？',type:'choice',options:['在吐司上抹果醬。','先把三明治吃掉。','把吐司放回冰箱。','把另一片吐司蓋上。'],answer:0,hint:'注意題目中的「先、再、最後」。',why:'洗手之後的下一個步驟是抹果醬，蓋上另一片吐司是最後一步。'},
- {id:'l29',level:2,skill:'閱讀推論',title:'濕答答的鞋子',prompt:'放學時，小晴的鞋子濕了，雨傘也還在滴水。她走到走廊時，地上有一排小水滴。\\n最可能發生什麼事？',type:'choice',options:['外面正在下雨或剛下過雨。','她剛剛在沙灘玩沙。','她把鞋子放進冰箱。','走廊自己流出水來。'],answer:0,hint:'把雨傘、鞋子和地上的水滴一起觀察。',why:'雨傘滴水、鞋子濕和地面水滴，都是下雨時常見的線索。'},
+ {id:'l29',level:2,skill:'閱讀推論',title:'濕答答的鞋子',prompt:'放學時，小晴的鞋子濕了，雨傘也還在滴水。她走到走廊時，地上有一排小水滴。\n最可能發生什麼事？',type:'choice',options:['外面正在下雨或剛下過雨。','她剛剛在沙灘玩沙。','她把鞋子放進冰箱。','走廊自己流出水來。'],answer:0,hint:'把雨傘、鞋子和地上的水滴一起觀察。',why:'雨傘滴水、鞋子濕和地面水滴，都是下雨時常見的線索。'},
  {id:'l30',level:2,skill:'連接詞理解',title:'選出合適的句子',prompt:'天空漸漸暗下來，＿＿路燈一盞一盞亮了。哪個詞最適合放進空格？',type:'choice',options:['不久','但是','因為','雖然'],answer:0,hint:'想想看，天色變暗和路燈亮起之間是什麼關係。',why:'「不久」表示時間接近，能自然連接天色變暗與路燈亮起這兩件事。'},
- {id:'l31',level:2,skill:'人物行為理解',title:'小貓在等誰？',prompt:'小貓每天傍晚都坐在門邊。聽到熟悉的腳步聲時，牠就站起來搖尾巴，接著跑到門口。\\n小貓最可能在等誰？',type:'choice',options:['熟悉的家人回家。','郵差把信放進信箱。','隔壁的汽車離開。','天空中的星星出現。'],answer:0,hint:'留意小貓聽到腳步聲後的反應。',why:'小貓聽到熟悉的腳步聲就跑到門口，最合理的推論是牠在等熟悉的家人。'},
+ {id:'l31',level:2,skill:'人物行為理解',title:'小貓在等誰？',prompt:'小貓每天傍晚都坐在門邊。聽到熟悉的腳步聲時，牠就站起來搖尾巴，接著跑到門口。\n小貓最可能在等誰？',type:'choice',options:['熟悉的家人回家。','郵差把信放進信箱。','隔壁的汽車離開。','天空中的星星出現。'],answer:0,hint:'留意小貓聽到腳步聲後的反應。',why:'小貓聽到熟悉的腳步聲就跑到門口，最合理的推論是牠在等熟悉的家人。'},
  {id:'l32',level:2,skill:'詞語辨析',title:'找出相反的意思',prompt:'「安靜」和下面哪個詞的意思最相反？',type:'choice',options:['吵鬧','平靜','輕聲','安穩'],answer:0,hint:'想想看，哪個詞形容聲音很多、很大？',why:'「吵鬧」表示聲音大、很喧鬧，和「安靜」的意思相反。'},
- {id:'l33',level:3,skill:'短文推論',title:'沒有帶走的雨衣',prompt:'早上出門時，爸爸看了天氣預報，提醒小傑帶雨衣。小傑覺得天空很晴朗，便把雨衣留在家裡。下午放學時，他站在校門口等雨停。\\n哪個推論最合理？',type:'choice',options:['下午可能下雨了，小傑沒有雨衣。','小傑早上就已經回到家。','天氣預報一定沒有提到天氣。','小傑因為太陽太大而穿上雨衣。'],answer:0,hint:'比較早上爸爸的提醒，和下午小傑正在做的事。',why:'小傑等雨停，表示下午可能下雨；他又把雨衣留在家裡，所以沒有雨衣可穿。'},
- {id:'l34',level:3,skill:'短文主旨',title:'一起完成回收任務',prompt:'班上要整理回收物。第一組把紙類分好，第二組清洗寶特瓶，第三組檢查分類是否正確。大家完成後，再一起把回收物送到回收區。\\n這段短文主要在說什麼？',type:'choice',options:['同學分工合作完成回收工作。','同學比賽誰能收集最多玩具。','大家一起到回收區玩球。','每一組都做完全相同的工作。'],answer:0,hint:'想想看，每一組做的事情有什麼共同目標。',why:'三組各自負責不同工作，最後一起完成回收，主旨是分工合作。'},
- {id:'l35',level:3,skill:'因果理解',title:'找出事情的原因',prompt:'昨晚下了一場大雨。今天早上，小安發現花園裡的水桶裝滿了水，地面也有幾個小水窪。\\n水桶裝滿水最可能是因為什麼？',type:'choice',options:['雨水落進水桶裡。','小安把水桶放進屋子裡。','太陽把水變成了水桶。','地上的水自己跳進水桶。'],answer:0,hint:'把昨晚的大雨和今天看到的水連起來想。',why:'昨晚下雨，水桶可能接到雨水，因此早上裝滿了水。'},
+ {id:'l33',level:3,skill:'短文推論',title:'沒有帶走的雨衣',prompt:'早上出門時，爸爸看了天氣預報，提醒小傑帶雨衣。小傑覺得天空很晴朗，便把雨衣留在家裡。下午放學時，他站在校門口等雨停。\n哪個推論最合理？',type:'choice',options:['下午可能下雨了，小傑沒有雨衣。','小傑早上就已經回到家。','天氣預報一定沒有提到天氣。','小傑因為太陽太大而穿上雨衣。'],answer:0,hint:'比較早上爸爸的提醒，和下午小傑正在做的事。',why:'小傑等雨停，表示下午可能下雨；他又把雨衣留在家裡，所以沒有雨衣可穿。'},
+ {id:'l34',level:3,skill:'短文主旨',title:'一起完成回收任務',prompt:'班上要整理回收物。第一組把紙類分好，第二組清洗寶特瓶，第三組檢查分類是否正確。大家完成後，再一起把回收物送到回收區。\n這段短文主要在說什麼？',type:'choice',options:['同學分工合作完成回收工作。','同學比賽誰能收集最多玩具。','大家一起到回收區玩球。','每一組都做完全相同的工作。'],answer:0,hint:'想想看，每一組做的事情有什麼共同目標。',why:'三組各自負責不同工作，最後一起完成回收，主旨是分工合作。'},
+ {id:'l35',level:3,skill:'因果理解',title:'找出事情的原因',prompt:'昨晚下了一場大雨。今天早上，小安發現花園裡的水桶裝滿了水，地面也有幾個小水窪。\n水桶裝滿水最可能是因為什麼？',type:'choice',options:['雨水落進水桶裡。','小安把水桶放進屋子裡。','太陽把水變成了水桶。','地上的水自己跳進水桶。'],answer:0,hint:'把昨晚的大雨和今天看到的水連起來想。',why:'昨晚下雨，水桶可能接到雨水，因此早上裝滿了水。'},
  {id:'l36',level:3,skill:'句意判斷',title:'哪一句表達最清楚？',prompt:'小美先完成作業，接著才出門玩。哪一句最清楚地表達這個順序？',type:'choice',options:['小美完成作業後，才出門玩。','小美出門玩後，才完成作業。','小美一邊出門，一邊完成作業。','小美沒有完成作業，也沒有出門。'],answer:0,hint:'找出能清楚表達「先做完作業、後出門」的句子。',why:'「完成作業後，才出門玩」清楚表達先後順序。'},
- {id:'l37',level:3,skill:'短文細節',title:'誰沒有參加？',prompt:'星期六，四個朋友約好去公園。小華帶了足球，小美帶了水壺，小傑帶了風箏。小安因為感冒，在家休息。\\n哪個說法正確？',type:'choice',options:['小安沒有去公園。','小華帶了風箏。','小美帶了足球。','小傑帶了水壺。'],answer:0,hint:'回到短文裡找每個人的名字和物品。',why:'短文直接說小安感冒在家休息，因此沒有參加公園活動。'},
+ {id:'l37',level:3,skill:'短文細節',title:'誰沒有參加？',prompt:'星期六，四個朋友約好去公園。小華帶了足球，小美帶了水壺，小傑帶了風箏。小安因為感冒，在家休息。\n哪個說法正確？',type:'choice',options:['小安沒有去公園。','小華帶了風箏。','小美帶了足球。','小傑帶了水壺。'],answer:0,hint:'回到短文裡找每個人的名字和物品。',why:'短文直接說小安感冒在家休息，因此沒有參加公園活動。'},
  {id:'l38',level:3,skill:'成語理解',title:'不約而同',prompt:'老師問大家最喜歡哪一本書，小明和小美沒有先討論，卻同時說出同一本書。這種情況最接近哪個成語？',type:'choice',options:['不約而同','井然有序','自言自語','半途而廢'],answer:0,hint:'想想看，兩個人沒有先約好，卻做出相同的反應。',why:'「不約而同」表示沒有事先約定，想法或行動卻相同。'},
- {id:'l39',level:3,skill:'代名詞理解',title:'「牠」指的是誰？',prompt:'小白兔躲在草叢裡。小明輕輕走近牠，放下一片青菜。\\n第二句的「牠」指的是誰？',type:'choice',options:['小白兔','小明','草叢','青菜'],answer:0,hint:'找找看，第二句接著在說前一句的哪個角色。',why:'「牠」承接前一句的小白兔，指的是小白兔。'},
+ {id:'l39',level:3,skill:'代名詞理解',title:'「牠」指的是誰？',prompt:'小白兔躲在草叢裡。小明輕輕走近牠，放下一片青菜。\n第二句的「牠」指的是誰？',type:'choice',options:['小白兔','小明','草叢','青菜'],answer:0,hint:'找找看，第二句接著在說前一句的哪個角色。',why:'「牠」承接前一句的小白兔，指的是小白兔。'},
  {id:'l40',level:3,skill:'短文整合',title:'讀懂活動時間',prompt:'班級活動通知：9:00 開始做卡片，9:30 收拾材料，9:40 到操場集合。小芸 9:35 才收好材料。她接下來最應該做什麼？',type:'choice',options:['趕快到操場集合。','重新開始做卡片。','回家拿更多材料。','等到 10:00 再出發。'],answer:0,hint:'比較目前時間和通知中的下一個活動時間。',why:'9:35 已經收好材料，下一個安排是 9:40 到操場集合，應該趕快前往。'}
 );
 BANK.math.push(
@@ -510,14 +510,14 @@ BANK.math.push(
  {id:'m30',level:3,skill:'時間計算',title:'課程幾點結束？',prompt:'課程上午 8:45 開始，全長 1 小時 35 分鐘，中間沒有休息。幾點結束？',type:'choice',options:['上午 10:10','上午 10:20','上午 10:30','上午 10:35'],answer:1,hint:'先加 1 小時，再從 9:45 往後加 35 分鐘。',why:'8:45 + 1 小時 = 9:45；再加 35 分鐘是 10:20。'}
 );
 BANK.pattern.push(
- {id:'p21',level:1,skill:'圖形規律',title:'星星和月亮',prompt:'⭐ 🌙 ⭐ 🌙 ⭐ ？\\n下一個圖案是什麼？',type:'choice',options:['⭐ 星星','🌙 月亮','☀️ 太陽'],answer:1,hint:'觀察兩種圖案出現的先後順序。',why:'星星和月亮輪流出現，星星後面接月亮。'},
+ {id:'p21',level:1,skill:'圖形規律',title:'星星和月亮',prompt:'⭐ 🌙 ⭐ 🌙 ⭐ ？\n下一個圖案是什麼？',type:'choice',options:['⭐ 星星','🌙 月亮','☀️ 太陽'],answer:1,hint:'觀察兩種圖案出現的先後順序。',why:'星星和月亮輪流出現，星星後面接月亮。'},
  {id:'p22',level:1,skill:'數字規律',title:'往前跳兩格',prompt:'5、7、9、？下一個數字是？',type:'choice',options:['10','11','12','13'],answer:1,hint:'每次往後增加一樣的數量。',why:'每次增加 2，9 + 2 = 11。'},
- {id:'p23',level:1,skill:'形狀規律',title:'找出下一個形狀',prompt:'🔺 🔺 🔵 🔺 🔺 🔵 🔺 🔺 ？\\n下一個圖形是？',type:'choice',options:['🔺 三角形','🔵 圓形','🟩 正方形'],answer:1,hint:'看看每一小組有幾個三角形，接著是哪個圖形。',why:'規律是兩個三角形後接一個圓形，所以答案是圓形。'},
+ {id:'p23',level:1,skill:'形狀規律',title:'找出下一個形狀',prompt:'🔺 🔺 🔵 🔺 🔺 🔵 🔺 🔺 ？\n下一個圖形是？',type:'choice',options:['🔺 三角形','🔵 圓形','🟩 正方形'],answer:1,hint:'看看每一小組有幾個三角形，接著是哪個圖形。',why:'規律是兩個三角形後接一個圓形，所以答案是圓形。'},
  {id:'p24',level:1,skill:'數量規律',title:'每次多一顆',prompt:'第一排 1 顆星、第二排 2 顆、第三排 3 顆。第四排應該有幾顆星？',type:'choice',options:['2 顆','3 顆','4 顆','5 顆'],answer:2,hint:'每一排都比前一排多一顆。',why:'1、2、3，每次多 1 顆，第四排有 4 顆。'},
- {id:'p25',level:2,skill:'交錯規律',title:'加三再減一',prompt:'3、6、5、8、7、10、？\\n下一個數字是？',type:'choice',options:['8','9','11','12'],answer:1,hint:'觀察增加和減少的步伐是不是輪流發生。',why:'規律是 +3、−1、+3、−1、+3、−1，所以 10 − 1 = 9。'},
+ {id:'p25',level:2,skill:'交錯規律',title:'加三再減一',prompt:'3、6、5、8、7、10、？\n下一個數字是？',type:'choice',options:['8','9','11','12'],answer:1,hint:'觀察增加和減少的步伐是不是輪流發生。',why:'規律是 +3、−1、+3、−1、+3、−1，所以 10 − 1 = 9。'},
  {id:'p26',level:2,skill:'雙重規律',title:'數字和符號一起看',prompt:'每一組的數字都比前一組多 1，星星數也比前一組多 1：1⭐、2⭐⭐、3⭐⭐⭐、下一組應該是？',type:'choice',options:['4 和 2 顆星','4 和 3 顆星','4 和 4 顆星','5 和 4 顆星'],answer:2,hint:'數字和星星數量要分別檢查。',why:'下一組的數字是 4，星星也增加到 4 顆。'},
  {id:'p27',level:2,skill:'找出錯誤規律',title:'哪個數字走錯了？',prompt:'這串數字應該每次加 5：10、15、20、24、30。哪個數字不符合規律？',type:'choice',options:['15','20','24','30'],answer:2,hint:'從 10 開始，每次增加 5，逐個檢查。',why:'正確序列應是 10、15、20、25、30，所以 24 不符合。'},
- {id:'p28',level:2,skill:'數字規律',title:'越跳越遠',prompt:'2、4、7、11、16、？\\n下一個數字是？',type:'choice',options:['20','21','22','23'],answer:2,hint:'注意每次增加的數量也在改變。',why:'增加量依序是 +2、+3、+4、+5，下一次 +6，所以 16 + 6 = 22。'},
+ {id:'p28',level:2,skill:'數字規律',title:'越跳越遠',prompt:'2、4、7、11、16、？\n下一個數字是？',type:'choice',options:['20','21','22','23'],answer:2,hint:'注意每次增加的數量也在改變。',why:'增加量依序是 +2、+3、+4、+5，下一次 +6，所以 16 + 6 = 22。'},
  {id:'p29',level:3,skill:'雙序列推理',title:'兩隊輪流報數',prompt:'數字依序是：2、10、4、20、6、30、？。奇數位置和偶數位置各有一條規律，下一個數字是？',type:'choice',options:['7','8','35','40'],answer:1,hint:'把第 1、3、5 個位置放在一起觀察。',why:'奇數位置是 2、4、6，下一個是 8；偶數位置是 10、20、30。'},
  {id:'p30',level:3,skill:'規律反推',title:'找回前面的數字',prompt:'一串數字每次都加 4，最後三個數字是 18、22、26。26 前面的第三個數字是？',type:'choice',options:['6','10','14','18'],answer:2,hint:'從 26 往前倒推，每次減少 4。',why:'從 26 往前依序是 22、18、14，第三個數字是 14。'}
 );
@@ -530,7 +530,7 @@ BANK.logic.push(
  {id:'g26',level:2,skill:'順序推理',title:'誰排在中間？',prompt:'排隊順序由前到後是：小凱在小華前面，小華在小玲前面。誰排在三人中間？',type:'choice',options:['小凱','小華','小玲'],answer:1,hint:'把前後關係依序排成一列。',why:'順序是小凱、小華、小玲，所以小華在中間。'},
  {id:'g27',level:2,skill:'必然與可能',title:'哪件事一定成立？',prompt:'盒子裡有紅色和黃色積木，沒有其他顏色。閉著眼睛拿出一塊積木，一定會拿到哪一種顏色？',type:'choice',options:['紅色或黃色','一定是紅色','一定是黃色','一定是藍色'],answer:0,hint:'題目沒有說哪個顏色比較多，先找出所有可能的顏色。',why:'盒子裡只有紅色和黃色，因此拿到的必定是其中一種，但不一定是哪一種。'},
  {id:'g28',level:2,skill:'條件推理',title:'哪個盒子符合線索？',prompt:'寶物在三個盒子其中一個。紅盒不是寶物，藍盒也不是寶物。寶物在哪個盒子？',type:'choice',options:['紅盒','藍盒','綠盒'],answer:2,hint:'把已經排除的盒子先移開。',why:'紅盒和藍盒都已被排除，剩下綠盒。'},
- {id:'g29',level:3,skill:'真假話推理',title:'誰把點心吃掉了？',prompt:'只有一個人吃了點心，而且三人中只有一個人說真話。\\n小安說：「是小文吃的。」\\n小文說：「不是我吃的。」\\n小晴說：「不是小安吃的。」\\n誰吃了點心？',type:'choice',options:['小安','小文','小晴'],answer:0,hint:'分別假設三個人是吃點心的人，再檢查三句話的真假。',why:'若小安吃了點心，小安和小晴的話都是假話，小文的話是真話，剛好只有一人說真話。'},
+ {id:'g29',level:3,skill:'真假話推理',title:'誰把點心吃掉了？',prompt:'只有一個人吃了點心，而且三人中只有一個人說真話。\n小安說：「是小文吃的。」\n小文說：「不是我吃的。」\n小晴說：「不是小安吃的。」\n誰吃了點心？',type:'choice',options:['小安','小文','小晴'],answer:0,hint:'分別假設三個人是吃點心的人，再檢查三句話的真假。',why:'若小安吃了點心，小安和小晴的話都是假話，小文的話是真話，剛好只有一人說真話。'},
  {id:'g30',level:3,skill:'多條件排序',title:'找出正確的座位',prompt:'四個人坐成一排。小安坐最左邊，小文坐在小安右邊，小晴坐在小文右邊，小傑坐在最右邊。由左到右的第二位是誰？',type:'choice',options:['小安','小文','小晴','小傑'],answer:1,hint:'依照「最左邊」和每個人的左右關係排好位置。',why:'由左到右是小安、小文、小晴、小傑，第二位是小文。'}
 );
 BANK.life.push(
@@ -596,7 +596,8 @@ const $=s=>document.querySelector(s);
 const STORE='little-brain-adventure-v2';
 let saved=loadSaved();saved.masteredQuestions=Array.isArray(saved.masteredQuestions)?saved.masteredQuestions:[];saved.usedByGrade=saved.usedByGrade||{};saved.assignments=saved.assignments||{};let grade=1,mode='daily',tasks=[],taskIndex=0,selected=[],selectedMatches=[],attempts=0,hintShown=false,openSubmitted=false;
 function loadSaved(){try{const current=localStorage.getItem(STORE);if(current)return JSON.parse(current)||{days:{},totalStars:0,assignments:{},usedByGrade:{},masteredQuestions:[]};const legacy=localStorage.getItem('little-brain-adventure-v1');if(legacy){const old=JSON.parse(legacy)||{days:{},totalStars:0};old.assignments=old.assignments||{};old.usedByGrade=old.usedByGrade||{};old.masteredQuestions=old.masteredQuestions||[];localStorage.setItem(STORE,JSON.stringify(old));return old;}return {days:{},totalStars:0,assignments:{},usedByGrade:{},masteredQuestions:[]};}catch(e){return {days:{},totalStars:0,assignments:{},usedByGrade:{},masteredQuestions:[]};}}
-function saveSaved(){try{localStorage.setItem(STORE,JSON.stringify(saved));}catch(e){/* 瀏覽器停用本機儲存時仍可正常遊玩，只是不保留紀錄。 */}}
+function saveSaved(){try{const encoded=JSON.stringify(saved);localStorage.setItem(STORE,encoded);return localStorage.getItem(STORE)===encoded;}catch(e){/* 瀏覽器停用本機儲存時仍可正常遊玩，只是不保留紀錄。 */return false;}}
+function markMasteredQuestion(id){if(!Array.isArray(saved.masteredQuestions))saved.masteredQuestions=[];if(!saved.masteredQuestions.includes(id))saved.masteredQuestions.push(id);return saveSaved();}
 function updateCategoryCounts(){document.querySelectorAll('.category').forEach((el,i)=>{const cat=CATS[i];const count=(BANK[cat.key]||[]).length;const small=el.querySelector('small');if(small)small.textContent=count+' 題';});}
 function dateKey(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
 function dateIndex(key){const [y,m,d]=key.split('-').map(Number);return Math.floor(Date.UTC(y,m-1,d)/86400000);}
@@ -895,9 +896,105 @@ function chineseNumberToArabic(value){
 }
 function normalizeAnswer(value){
   let s=String(value??'').normalize('NFKC').toLowerCase().trim();
-  s=s.replace(/^(答案(?:是|為)?|我算出來是|我覺得是|應該是|結果是|答：?|上午|下午|早上|晚上)/,'');
-  s=s.replace(/[，。！？、；;\s]/g,'');
-  s=s.replace(/(公分|厘米|公尺|公里|分鐘|小時|點鐘|點|元|顆|個|張|本|人|趟|頁|分|天)$/,'');
+  s=s.replace(/^(?:答案(?:是|為)?|我算出來是|我覺得是|應該是|結果是|答)[：:]?/,'');
+  s=s.replace(/^(?:上午|早上|晚上|下午)/,'');
+  s=s.replace(/：/g,':').replace(/[，。！？、；;\s]/g,'');
+  const number='[零〇一二兩三四五六七八九十百千\\d]+';
+  const colonTime=s.match(new RegExp('^('+number+'):(\\d{1,2})
+function textAnswerIsCorrect(q,value){
+  const got=normalizeAnswer(value);if(!got)return false;
+  const accepted=[...(Array.isArray(q.answer)?q.answer:[q.answer]),...(q.accepted||[])].filter(v=>v!==undefined&&v!==null).map(normalizeAnswer);
+  if(accepted.includes(got))return true;
+  // If the expected answer is a simple number, accept a sentence that states that number as its answer,
+  // but do not accept arbitrary working that merely happens to contain the number.
+  const expectedNumbers=accepted.filter(x=>/^\d+(\.\d+)?$/.test(x));
+  if(expectedNumbers.length){let candidate=String(value??'').normalize('NFKC').trim();candidate=candidate.replace(/^(答案(?:是|為)?|我算出來是|我覺得是|應該是|結果是|答：?)/,'').replace(/[。！!？?]/g,'').trim();
+    const m=candidate.match(/^([零〇一二兩三四五六七八九十百千\d]+)(?:公分|厘米|公尺|公里|分鐘|小時|元|顆|個|張|本|人|趟|頁|分|天)?$/);
+    if(m&&expectedNumbers.includes(chineseNumberToArabic(m[1])))return true;
+  }
+  return false;
+}
+function checkAnswer(){const q=tasks[taskIndex];if(q.type==='open'){const val=$('#answerInput').value.trim();if(!val){$('#answerInput').focus();return;}openSubmitted=true;const own=document.createElement('textarea');own.className='open-answer';own.value=val;own.readOnly=true;own.setAttribute('aria-label','你的回答');$('#answerArea').innerHTML='';$('#answerArea').appendChild(own);const ownNote=document.createElement('div');ownNote.className='feedback open';ownNote.innerHTML='<strong>💭 你的想法已經完成！</strong>這題沒有唯一答案，先說說看你的方法如何符合題目要求，再和參考想法比較。';$('#answerArea').appendChild(ownNote);const sample=document.createElement('div');sample.className='hint-box';const sampleTitle=document.createElement('strong');sampleTitle.textContent='參考想法（不是唯一答案）';sample.appendChild(sampleTitle);sample.appendChild(document.createElement('br'));sample.appendChild(document.createTextNode(q.example));$('#answerArea').appendChild(sample);$('#actionArea').innerHTML=`<button class="primary" id="openDone">我有完成，也說得出理由 →</button><button class="secondary" id="openAgain">再修改一下</button>`;$('#openDone').addEventListener('click',()=>completeTask(true));$('#openAgain').addEventListener('click',()=>{renderTask();$('#answerInput').focus();});return;}
+  let ok=false;if(q.type==='choice')ok=selected.length===1&&selected[0]===q.answer;
+  if(q.type==='multi')ok=selected.length===q.answer.length&&q.answer.every(x=>selected.includes(x));
+  if(q.type==='order')ok=selected.length===q.answer.length&&q.answer.every((x,i)=>selected[i]===x);
+  if(q.type==='match')ok=q.pairs.every((pair,i)=>String(selectedMatches[i]??'')===String(pair.answer));
+  if(q.type==='text')ok=textAnswerIsCorrect(q,$('#answerInput').value);
+  if(ok){const masterySaved=markMasteredQuestion(q.id);$('#feedbackArea').innerHTML=`<div class="feedback good"><strong>🎉 答對了！</strong>${q.why}<div class="answer-note">${masterySaved?'🔒 已立即記住這題，下次不會再抽到。':'⚠️ 這台裝置目前無法儲存紀錄，重新整理後可能會再看到這題。'}</div></div>`;$('#actionArea').innerHTML=`<button class="primary" id="nextTask">下一關 →</button>`;$('#nextTask').addEventListener('click',()=>completeTask(true));}
+  else{attempts++;if(attempts===1){$('#feedbackArea').innerHTML=`<div class="feedback try"><strong>再觀察一次！</strong>沒關係，先檢查答案格式或題目條件；數字答案可寫阿拉伯數字或中文數字，也可加上常見單位。</div>`;if(!hintShown)showHint();}else{$('#feedbackArea').innerHTML=`<div class="feedback try"><strong>這次先看解法，下一題再挑戰！</strong>${q.why}</div>`;$('#actionArea').innerHTML=`<button class="primary" id="nextTask">知道了，下一關 →</button>`;$('#nextTask').addEventListener('click',()=>completeTask(false));}}
+}
+function completeTask(correct){const q=tasks[taskIndex];if(correct)markMasteredQuestion(q.id);if(mode==='daily'){const st=todayState();st.doneIds=st.doneIds||[];if(!st.doneIds.includes(q.id)){st.doneIds.push(q.id);st.stars=(st.stars||0)+1;}st.completed=st.doneIds.length;saved.days[dateKey()]=st;}saveSaved();
+  taskIndex++;if(taskIndex<tasks.length){renderTask();}else{finishRun();}}
+function finishRun(){if(mode==='daily'){const st=todayState();st.done=true;st.completed=tasks.length;st.total=tasks.length;saved.days[dateKey()]=st;saveSaved();refreshHome();}
+  $('#challengeView').classList.remove('show');$('#finishView').classList.add('show');$('#finishMessage').textContent=mode==='daily'?'五關都完成了！你願意觀察、思考和嘗試，這就是今天最棒的收穫。':'這組練習完成！記得想一想，剛才哪一題最需要你換個方法思考。';$('#finishView').scrollIntoView({behavior:'smooth',block:'center'});}
+function renderProgress(){const days=Object.keys(saved.days).filter(k=>saved.days[k].done).sort();$('#recordDays').textContent=days.length;$('#recordStars').textContent=saved.totalStars||Object.values(saved.days).reduce((a,x)=>a+(x.stars||0),0);let streak=0;let d=new Date(dateKey()+'T12:00:00+08:00');for(let i=0;i<366;i++){const k=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei'}).format(d);if(saved.days[k]?.done){streak++;d.setDate(d.getDate()-1);}else if(i===0){d.setDate(d.getDate()-1);}else break;}$('#recordStreak').textContent=streak;
+  const dots=$('#historyDots');dots.innerHTML='';for(let i=13;i>=0;i--){const d0=new Date(dateKey()+'T12:00:00+08:00');d0.setDate(d0.getDate()-i);const k=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei'}).format(d0);const dot=document.createElement('div');dot.className='day-dot'+(saved.days[k]?.done?' done':'');dot.textContent=k.slice(8);dot.title=k;dots.appendChild(dot);}}
+function setGrade(g){grade=g;document.querySelectorAll('.grade-btn').forEach(b=>b.classList.toggle('active',Number(b.dataset.grade)===grade));const labels={1:'小一：基礎題為主，加入少量小挑戰',2:'小二：以規則推理與兩步驟題為主',3:'小三：多步驟與綜合推理'};$('#dailyNote').textContent=labels[grade];}
+$('#startDaily').addEventListener('click',()=>startRun('daily'));
+$('#backHome').addEventListener('click',()=>{showView('home');window.scrollTo({top:0,behavior:'smooth'});});
+$('#anotherSet').addEventListener('click',()=>startRun('practice'));
+$('#clearRecords').addEventListener('click',()=>{if(confirm('要清除這台裝置上的探險紀錄嗎？')){saved={days:{},totalStars:0,assignments:{},usedByGrade:{},masteredQuestions:[]};saveSaved();renderProgress();refreshHome();}});
+document.querySelectorAll('.grade-btn').forEach(b=>b.addEventListener('click',()=>setGrade(Number(b.dataset.grade))));
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+updateCategoryCounts();
+refreshHome();
+</script>
+</body>
+</html>
+));
+  if(colonTime){
+    const hour=Number(chineseNumberToArabic(colonTime[1]));
+    const minute=Number(colonTime[2]);
+    if(Number.isInteger(hour)&&hour>=0&&hour<=23&&minute>=0&&minute<=59)return hour+':'+String(minute).padStart(2,'0');
+  }
+  const chineseTime=s.match(new RegExp('^('+number+')(?:點|時)(?:(半)|(整)|('+number+')(?:分)?)?
+function textAnswerIsCorrect(q,value){
+  const got=normalizeAnswer(value);if(!got)return false;
+  const accepted=[...(Array.isArray(q.answer)?q.answer:[q.answer]),...(q.accepted||[])].filter(v=>v!==undefined&&v!==null).map(normalizeAnswer);
+  if(accepted.includes(got))return true;
+  // If the expected answer is a simple number, accept a sentence that states that number as its answer,
+  // but do not accept arbitrary working that merely happens to contain the number.
+  const expectedNumbers=accepted.filter(x=>/^\d+(\.\d+)?$/.test(x));
+  if(expectedNumbers.length){let candidate=String(value??'').normalize('NFKC').trim();candidate=candidate.replace(/^(答案(?:是|為)?|我算出來是|我覺得是|應該是|結果是|答：?)/,'').replace(/[。！!？?]/g,'').trim();
+    const m=candidate.match(/^([零〇一二兩三四五六七八九十百千\d]+)(?:公分|厘米|公尺|公里|分鐘|小時|元|顆|個|張|本|人|趟|頁|分|天)?$/);
+    if(m&&expectedNumbers.includes(chineseNumberToArabic(m[1])))return true;
+  }
+  return false;
+}
+function checkAnswer(){const q=tasks[taskIndex];if(q.type==='open'){const val=$('#answerInput').value.trim();if(!val){$('#answerInput').focus();return;}openSubmitted=true;const own=document.createElement('textarea');own.className='open-answer';own.value=val;own.readOnly=true;own.setAttribute('aria-label','你的回答');$('#answerArea').innerHTML='';$('#answerArea').appendChild(own);const ownNote=document.createElement('div');ownNote.className='feedback open';ownNote.innerHTML='<strong>💭 你的想法已經完成！</strong>這題沒有唯一答案，先說說看你的方法如何符合題目要求，再和參考想法比較。';$('#answerArea').appendChild(ownNote);const sample=document.createElement('div');sample.className='hint-box';const sampleTitle=document.createElement('strong');sampleTitle.textContent='參考想法（不是唯一答案）';sample.appendChild(sampleTitle);sample.appendChild(document.createElement('br'));sample.appendChild(document.createTextNode(q.example));$('#answerArea').appendChild(sample);$('#actionArea').innerHTML=`<button class="primary" id="openDone">我有完成，也說得出理由 →</button><button class="secondary" id="openAgain">再修改一下</button>`;$('#openDone').addEventListener('click',()=>completeTask(true));$('#openAgain').addEventListener('click',()=>{renderTask();$('#answerInput').focus();});return;}
+  let ok=false;if(q.type==='choice')ok=selected.length===1&&selected[0]===q.answer;
+  if(q.type==='multi')ok=selected.length===q.answer.length&&q.answer.every(x=>selected.includes(x));
+  if(q.type==='order')ok=selected.length===q.answer.length&&q.answer.every((x,i)=>selected[i]===x);
+  if(q.type==='match')ok=q.pairs.every((pair,i)=>String(selectedMatches[i]??'')===String(pair.answer));
+  if(q.type==='text')ok=textAnswerIsCorrect(q,$('#answerInput').value);
+  if(ok){$('#feedbackArea').innerHTML=`<div class="feedback good"><strong>🎉 答對了！</strong>${q.why}</div>`;$('#actionArea').innerHTML=`<button class="primary" id="nextTask">下一關 →</button>`;$('#nextTask').addEventListener('click',()=>completeTask(true));}
+  else{attempts++;if(attempts===1){$('#feedbackArea').innerHTML=`<div class="feedback try"><strong>再觀察一次！</strong>沒關係，先檢查答案格式或題目條件；數字答案可寫阿拉伯數字或中文數字，也可加上常見單位。</div>`;if(!hintShown)showHint();}else{$('#feedbackArea').innerHTML=`<div class="feedback try"><strong>這次先看解法，下一題再挑戰！</strong>${q.why}</div>`;$('#actionArea').innerHTML=`<button class="primary" id="nextTask">知道了，下一關 →</button>`;$('#nextTask').addEventListener('click',()=>completeTask(false));}}
+}
+function completeTask(correct){const q=tasks[taskIndex];if(correct&&!saved.masteredQuestions.includes(q.id)){saved.masteredQuestions.push(q.id);}if(mode==='daily'){const st=todayState();st.doneIds=st.doneIds||[];if(!st.doneIds.includes(q.id)){st.doneIds.push(q.id);st.stars=(st.stars||0)+1;}st.completed=st.doneIds.length;saved.days[dateKey()]=st;}saveSaved();
+  taskIndex++;if(taskIndex<tasks.length){renderTask();}else{finishRun();}}
+function finishRun(){if(mode==='daily'){const st=todayState();st.done=true;st.completed=tasks.length;st.total=tasks.length;saved.days[dateKey()]=st;saveSaved();refreshHome();}
+  $('#challengeView').classList.remove('show');$('#finishView').classList.add('show');$('#finishMessage').textContent=mode==='daily'?'五關都完成了！你願意觀察、思考和嘗試，這就是今天最棒的收穫。':'這組練習完成！記得想一想，剛才哪一題最需要你換個方法思考。';$('#finishView').scrollIntoView({behavior:'smooth',block:'center'});}
+function renderProgress(){const days=Object.keys(saved.days).filter(k=>saved.days[k].done).sort();$('#recordDays').textContent=days.length;$('#recordStars').textContent=saved.totalStars||Object.values(saved.days).reduce((a,x)=>a+(x.stars||0),0);let streak=0;let d=new Date(dateKey()+'T12:00:00+08:00');for(let i=0;i<366;i++){const k=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei'}).format(d);if(saved.days[k]?.done){streak++;d.setDate(d.getDate()-1);}else if(i===0){d.setDate(d.getDate()-1);}else break;}$('#recordStreak').textContent=streak;
+  const dots=$('#historyDots');dots.innerHTML='';for(let i=13;i>=0;i--){const d0=new Date(dateKey()+'T12:00:00+08:00');d0.setDate(d0.getDate()-i);const k=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei'}).format(d0);const dot=document.createElement('div');dot.className='day-dot'+(saved.days[k]?.done?' done':'');dot.textContent=k.slice(8);dot.title=k;dots.appendChild(dot);}}
+function setGrade(g){grade=g;document.querySelectorAll('.grade-btn').forEach(b=>b.classList.toggle('active',Number(b.dataset.grade)===grade));const labels={1:'小一：基礎題為主，加入少量小挑戰',2:'小二：以規則推理與兩步驟題為主',3:'小三：多步驟與綜合推理'};$('#dailyNote').textContent=labels[grade];}
+$('#startDaily').addEventListener('click',()=>startRun('daily'));
+$('#backHome').addEventListener('click',()=>{showView('home');window.scrollTo({top:0,behavior:'smooth'});});
+$('#anotherSet').addEventListener('click',()=>startRun('practice'));
+$('#clearRecords').addEventListener('click',()=>{if(confirm('要清除這台裝置上的探險紀錄嗎？')){saved={days:{},totalStars:0,assignments:{},usedByGrade:{},masteredQuestions:[]};saveSaved();renderProgress();refreshHome();}});
+document.querySelectorAll('.grade-btn').forEach(b=>b.addEventListener('click',()=>setGrade(Number(b.dataset.grade))));
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+updateCategoryCounts();
+refreshHome();
+</script>
+</body>
+</html>
+));
+  if(chineseTime){
+    const hour=Number(chineseNumberToArabic(chineseTime[1]));
+    const minute=chineseTime[2]?30:chineseTime[3]?0:chineseTime[4]?Number(chineseNumberToArabic(chineseTime[4])):0;
+    if(Number.isInteger(hour)&&hour>=0&&hour<=23&&minute>=0&&minute<=59)return hour+':'+String(minute).padStart(2,'0');
+  }
+  s=s.replace(/(公分|厘米|公尺|公里|分鐘|小時|點鐘|點|時|元|顆|個|張|本|人|趟|頁|分|天)$/,'');
   return chineseNumberToArabic(s);
 }
 function textAnswerIsCorrect(q,value){
