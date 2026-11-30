@@ -24,7 +24,7 @@ jobs:
           import re
           from pathlib import Path
           html = Path('index.html').read_text(encoding='utf-8')
-          ids = re.findall(r"(?:id|['\"]id['\"])\\s*:\\s*['\"]([a-z]\\d+)['\"]\\s*,\\s*(?:level|['\"]level['\"])\\s*:", html)
+          ids = re.findall(r"(?:id|['\"]id['\"])\s*:\s*['\"]([a-z]\d+)['\"]\s*,\s*(?:level|['\"]level['\"])\s*:", html)
           assert '<!doctype html>' in html.lower(), 'Missing HTML document'
           assert '小小腦力探險隊' in html, 'Missing site title'
           assert len(ids) == 314, f'Expected 314 questions, found {len(ids)}'
