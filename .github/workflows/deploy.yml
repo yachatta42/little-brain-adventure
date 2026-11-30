@@ -28,9 +28,9 @@ jobs:
           ids += re.findall(r'"id":"([a-z]\d+)","level":', html)
           assert '<!doctype html>' in html.lower(), 'Missing HTML document'
           assert '小小腦力探險隊' in html, 'Missing site title'
-          assert len(ids) == 490, f'Expected 490 questions, found {len(ids)}'
+          assert len(ids) == 570, f'Expected 570 questions, found {len(ids)}'
           assert len(set(ids)) == len(ids), 'Question IDs must be unique'
-          expected = {'l':70,'m':60,'p':60,'g':60,'s':60,'x':60,'d':60,'c':60}
+          expected = {'l':80,'m':70,'p':70,'g':70,'s':70,'x':70,'d':70,'c':70}
           names = {'l':'語文表達','m':'數學推理','p':'觀察與規律','g':'分類與邏輯','s':'生活與空間','x':'空間推理','d':'資料判讀','c':'自然探究'}
           for prefix, expected_count in expected.items():
               count = sum(q.startswith(prefix) for q in ids)
@@ -42,7 +42,7 @@ jobs:
           assert 'return localStorage.getItem(STORE)===encoded' in html, 'Storage-write verification is missing'
           assert html.rstrip().endswith('</html>'), 'Unexpected content after the HTML document'
           assert html.count('</script>') == 1, 'Unexpected script closing tag'
-          print('HTML checks OK: 490 unique IDs, eight category totals, immediate mastery tracking.')
+          print('HTML checks OK: 570 unique IDs, eight category totals, immediate mastery tracking.')
           PY
           python - <<'PY'
           import re
@@ -53,15 +53,15 @@ jobs:
           answer_start = html.index('function chineseNumberToArabic')
           answer_end = html.index('function checkAnswer', answer_start)
           appended = re.findall(r"BANK\.(\w+)\.push\(\s*([\s\S]*?)\n\);", html[bank_end:answer_start])
-          assert len(appended) == 24, f'Expected 24 appended category blocks, found {len(appended)}'
+          assert len(appended) == 32, f'Expected 32 appended category blocks, found {len(appended)}'
           bank_source = html[bank_start:bank_end] + '\n' + ''.join(f'BANK.{key}.push(\n{body}\n);\n' for key,body in appended)
           audit = bank_source + '\n' + html[answer_start:answer_end] + r'''
           const all = Object.values(BANK).flat();
-          const expected = {language:70,math:60,pattern:60,logic:60,life:60,space:60,data:60,science:60};
+          const expected = {language:80,math:70,pattern:70,logic:70,life:70,space:70,data:70,science:70};
           for (const [key,count] of Object.entries(expected)) {
             if (!BANK[key] || BANK[key].length !== count) throw new Error(key + ' count mismatch');
           }
-          if (all.length !== 490) throw new Error('Expected 490 questions, got ' + all.length);
+          if (all.length !== 570) throw new Error('Expected 570 questions, got ' + all.length);
           const ids = all.map(q => q.id);
           if (new Set(ids).size !== ids.length) throw new Error('Duplicate question IDs');
           const seenPrompts = new Set();
