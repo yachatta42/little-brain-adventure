@@ -53,7 +53,7 @@ jobs:
           answer_start = html.index('function chineseNumberToArabic')
           answer_end = html.index('function checkAnswer', answer_start)
           appended = re.findall(r"BANK\.(\w+)\.push\(\s*([\s\S]*?)\n\);", html[bank_end:answer_start])
-          assert len(appended) == 8, f'Expected 8 appended category blocks, found {len(appended)}'
+          assert len(appended) == 16, f'Expected 16 appended category blocks, found {len(appended)}'
           bank_source = html[bank_start:bank_end] + '\n' + ''.join(f'BANK.{key}.push(\n{body}\n);\n' for key,body in appended)
           audit = bank_source + '\n' + html[answer_start:answer_end] + r'''
           const all = Object.values(BANK).flat();
