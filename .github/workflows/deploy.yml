@@ -18,13 +18,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Verify site and question bank
+      - name: Verify site, question answers, and mastery tracking
         run: |
           python - <<'PY'
           import re
           from pathlib import Path
           html = Path('index.html').read_text(encoding='utf-8')
-          ids = re.findall(r"(?:id|['\"]id['\"])\s*:\s*['\"]([a-z]\d+)['\"]\s*,\s*(?:level|['\"]level['\"])\s*:", html)
+          ids = re.findall(r"(?:id|['"]id['"])\s*:\s*['"]([a-z]\d+)['"]\s*,\s*(?:level|['"]level['"])\s*:", html)
           assert '<!doctype html>' in html.lower(), 'Missing HTML document'
           assert '小小腦力探險隊' in html, 'Missing site title'
           assert len(ids) == 410, f'Expected 410 questions, found {len(ids)}'
@@ -35,17 +35,66 @@ jobs:
               count = sum(q.startswith(prefix) for q in ids)
               assert count == expected_count, f'{names[prefix]}: expected {expected_count} questions, found {count}'
           assert html.count("type:'open'") <= 1, 'Too many open-answer questions'
-          assert 'function availablePool(' in html and 'saved.masteredQuestions.push(q.id)' in html, 'Mastered-question exclusion is missing'
-          print('Site OK: 410 unique questions; category counts and mastered-question tracking verified.')
+          assert 'function availablePool(' in html, 'Mastered-question exclusion is missing'
+          assert 'function markMasteredQuestion(' in html, 'Immediate mastery persistence is missing'
+          assert html.count('markMasteredQuestion(q.id)') >= 2, 'Correct answers are not immediately persisted'
+          assert 'return localStorage.getItem(STORE)===encoded' in html, 'Storage-write verification is missing'
+          assert html.rstrip().endswith('</html>'), 'Unexpected content after the HTML document'
+          assert html.count('</script>') == 1, 'Unexpected script closing tag'
+          print('HTML checks OK: 410 unique IDs, eight category totals, immediate mastery tracking.')
           PY
           python - <<'PY'
           from pathlib import Path
           html = Path('index.html').read_text(encoding='utf-8')
-          start = html.rfind('<script>') + len('<script>')
-          end = html.rfind('</script>')
-          Path('site-check.js').write_text(html[start:end], encoding='utf-8')
+          bank_start = html.index('const BANK = {')
+          bank_end = html.index('const CATS=[', bank_start)
+          answer_start = html.index('function chineseNumberToArabic')
+          answer_end = html.index('function checkAnswer', answer_start)
+          audit = html[bank_start:bank_end] + '\n' + html[answer_start:answer_end] + r'''
+          const all = Object.values(BANK).flat();
+          const expected = {language:60,math:50,pattern:50,logic:50,life:50,space:50,data:50,science:50};
+          for (const [key,count] of Object.entries(expected)) {
+            if (!BANK[key] || BANK[key].length !== count) throw new Error(key + ' count mismatch');
+          }
+          if (all.length !== 410) throw new Error('Expected 410 questions, got ' + all.length);
+          const ids = all.map(q => q.id);
+          if (new Set(ids).size !== ids.length) throw new Error('Duplicate question IDs');
+          const seenPrompts = new Set();
+          for (const q of all) {
+            if (!q.id || !q.prompt || !q.prompt.trim()) throw new Error('Missing ID or prompt');
+            if (q.prompt.includes('\\n')) throw new Error(q.id + ' contains literal backslash-n');
+            const promptKey = q.prompt.replace(/\s+/g, '').replace(/[，。！？、；：;:「」『』（）()]/g, '');
+            if (seenPrompts.has(promptKey)) throw new Error(q.id + ' duplicates another exact prompt');
+            seenPrompts.add(promptKey);
+            if (q.type === 'choice' && (!Array.isArray(q.options) || !Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.options.length))
+              throw new Error(q.id + ' has an invalid choice answer');
+            if (q.type === 'multi' && (!Array.isArray(q.options) || !Array.isArray(q.answer) || !q.answer.length || q.answer.some(i => !Number.isInteger(i) || i < 0 || i >= q.options.length) || new Set(q.answer).size !== q.answer.length))
+              throw new Error(q.id + ' has invalid multi-select answers');
+            if (q.type === 'order' && (!Array.isArray(q.options) || !Array.isArray(q.answer) || q.answer.length !== q.options.length || q.answer.some(i => !Number.isInteger(i) || i < 0 || i >= q.options.length) || new Set(q.answer).size !== q.answer.length))
+              throw new Error(q.id + ' has an invalid order answer');
+            if (q.type === 'match' && (!Array.isArray(q.pairs) || q.pairs.some(p => !Array.isArray(p.choices) || !Number.isInteger(p.answer) || p.answer < 0 || p.answer >= p.choices.length)))
+              throw new Error(q.id + ' has an invalid match answer');
+            if (q.type === 'text') {
+              const answers = Array.isArray(q.answer) ? q.answer : [q.answer];
+              if (!answers.length || answers.some(a => !textAnswerIsCorrect(q, String(a))))
+                throw new Error(q.id + ' rejects one of its own accepted answers');
+            }
+            if (!['choice','multi','order','match','text','open'].includes(q.type))
+              throw new Error(q.id + ' has unknown question type ' + q.type);
+          }
+          const orderQuestion = BANK.language.find(q => q.id === 'l3');
+          if (!orderQuestion || JSON.stringify(orderQuestion.answer) !== '[0,1,2,3]')
+            throw new Error('Sentence-order answer key l3 is incorrect');
+          console.log('Question audit OK: 410 questions; IDs, prompt text, answer indices, and accepted text answers verified.');
+          '''
+          Path('question-audit.js').write_text(audit, encoding='utf-8')
+          html_start = html.index('<script>') + len('<script>')
+          html_end = html.index('</script>', html_start)
+          Path('site-check.js').write_text(html[html_start:html_end], encoding='utf-8')
           PY
           node --check site-check.js
+          node --check question-audit.js
+          node question-audit.js
           mkdir -p dist
           cp index.html dist/index.html
           cp .nojekyll dist/.nojekyll
