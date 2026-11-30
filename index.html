@@ -677,6 +677,94 @@ function renderTask(){const q=tasks[taskIndex];selected=[];selectedMatches=[];at
 function renderOptions(){const q=tasks[taskIndex];document.querySelectorAll('#answerArea .option').forEach(b=>{const i=Number(b.dataset.index);b.classList.toggle('selected',selected.includes(i));});}
 function renderOrder(){const q=tasks[taskIndex];const p=$('#orderPicked');if(!p)return;p.innerHTML='';selected.forEach((idx,pos)=>{const chip=document.createElement('span');chip.className='order-chip';chip.innerHTML=`${pos+1}. ${q.options[idx]} <button aria-label="移除">×</button>`;chip.querySelector('button').addEventListener('click',()=>{selected.splice(pos,1);renderOrder();});p.appendChild(chip);});document.querySelectorAll('#answerArea .option').forEach(b=>{const i=Number(b.dataset.index);b.classList.toggle('selected',selected.includes(i));b.disabled=selected.includes(i);});}
 function showHint(){const q=tasks[taskIndex];hintShown=true;$('#hintArea').innerHTML=`<div class="hint-box"><strong>💡 小線索</strong><br>${q.hint}</div>`;}
+BANK.language.push(
+  {"id":"l41","level":1,"skill":"短文理解","title":"小兔的豆子","prompt":"小兔每天替豆子澆水，幾天後土裡冒出小芽。小芽為什麼會長出來？","type":"choice","options":["豆子得到水和適合的環境","豆子放進冰箱","小芽是玩具","豆子不需要照顧"],"answer":0,"hint":"想想小兔每天做了什麼。","why":"豆子得到水和適合的環境，才有機會發芽。"},
+  {"id":"l42","level":1,"skill":"詞語理解","title":"急忙的小松鼠","prompt":"松鼠聽見雨聲，急忙跑回樹洞。「急忙」最接近哪個意思？","type":"choice","options":["慢慢地","很快地","大聲地","安靜地"],"answer":1,"hint":"松鼠為什麼要趕快回去？","why":"「急忙」表示很快、趕緊地做一件事。"},
+  {"id":"l43","level":1,"skill":"句意判斷","title":"小貓躲在哪裡？","prompt":"哪一句表示小貓在桌子下面？","type":"choice","options":["小貓跳上桌子。","小貓躲在桌子下方。","小貓坐在椅子旁。","小貓跑到窗邊。"],"answer":1,"hint":"注意句子中的方位詞。","why":"「桌子下方」表示小貓在桌子下面。"},
+  {"id":"l44","level":2,"skill":"標點符號","title":"句子要怎麼收尾？","prompt":"「你要和我一起去公園嗎」最後應加哪個標點？","type":"choice","options":["。","！","？","、"],"answer":2,"hint":"這句話是在詢問對方。","why":"疑問句通常用問號結尾。"},
+  {"id":"l45","level":2,"skill":"短文主旨","title":"愛整理的小主人","prompt":"小宇每天玩完積木，都把積木放回盒子。第二天要玩時，他很快就找到想要的積木。這段話主要在說什麼？","type":"choice","options":["整理玩具能讓下次更容易找到","積木只能玩一天","小宇不喜歡積木","盒子越大越好"],"answer":0,"hint":"整理後帶來什麼好處？","why":"文章主要說明整理玩具能讓物品容易找到。"},
+  {"id":"l46","level":2,"skill":"閱讀推論","title":"為什麼帶雨傘？","prompt":"早上天空灰灰的，氣象播報提醒午後可能下雨。小晴把雨傘放進書包，最可能是為了什麼？","type":"choice","options":["讓書包變重","預先準備，避免淋濕","把雨傘送給同學","今天一定會下雪"],"answer":1,"hint":"她看到哪些可能下雨的線索？","why":"小晴根據天色和預報提前準備。"},
+  {"id":"l47","level":3,"skill":"段落理解","title":"安靜的圖書館","prompt":"小明在圖書館找到恐龍書，坐在座位上輕聲閱讀，讀完後把書放回原位。哪個標題最適合？","type":"choice","options":["圖書館裡的閱讀時光","恐龍在操場奔跑","忘記帶書的小明","熱鬧的運動會"],"answer":0,"hint":"標題要能概括整段內容。","why":"文章描述小明在圖書館閱讀並歸還書籍。"},
+  {"id":"l48","level":3,"skill":"整合線索","title":"勇敢的朗讀","prompt":"小米原本不敢參加朗讀。她每天在家練習，活動當天雖然緊張，仍勇敢走上台。這段故事最想表達什麼？","type":"choice","options":["練習和勇氣能幫助我們嘗試害怕的事","朗讀一定要最快","緊張就不應參加","只有大人可以上台"],"answer":0,"hint":"注意小米從一開始到最後的改變。","why":"小米從害怕到願意上台，呈現練習和勇氣帶來的進步。"}
+);
+
+BANK.math.push(
+  {"id":"m31","level":1,"skill":"數字比較","title":"哪個數字最大？","prompt":"下面哪個數字最大？","type":"choice","options":["38","83","58","68"],"answer":1,"hint":"先比較十位數。","why":"83 的十位數最大。"},
+  {"id":"m32","level":1,"skill":"找出缺少的數","title":"數字小橋","prompt":"7 + □ = 15，空格裡應該放多少？","type":"choice","options":["6","7","8","9"],"answer":2,"hint":"從 15 倒退 7。","why":"15 − 7 = 8。"},
+  {"id":"m33","level":1,"skill":"生活數學","title":"買點心","prompt":"一個麵包 12 元，一瓶牛奶 18 元。兩樣共多少元？","type":"choice","options":["20 元","28 元","30 元","32 元"],"answer":2,"hint":"把兩樣價格加起來。","why":"12 + 18 = 30 元。"},
+  {"id":"m34","level":2,"skill":"兩步驟計算","title":"貼紙交換","prompt":"小安有 26 張貼紙，送出 8 張，又收到 5 張。現在有幾張？","type":"choice","options":["21 張","23 張","29 張","31 張"],"answer":1,"hint":"先減去送出的，再加上收到的。","why":"26 − 8 + 5 = 23 張。"},
+  {"id":"m35","level":2,"skill":"乘法情境","title":"每盒幾顆？","prompt":"有 4 盒彈珠，每盒 6 顆。全部共有幾顆？","type":"choice","options":["10 顆","20 顆","24 顆","26 顆"],"answer":2,"hint":"每盒一樣多，可以用乘法。","why":"6 × 4 = 24 顆。"},
+  {"id":"m36","level":2,"skill":"時間計算","title":"休息時間","prompt":"下午 2:40 開始休息 30 分鐘，結束是幾點？","type":"choice","options":["3:00","3:10","3:20","3:30"],"answer":1,"hint":"先加 20 分鐘到 3 點，再加 10 分鐘。","why":"2:40 + 30 分鐘 = 3:10。"},
+  {"id":"m37","level":3,"skill":"逆向推理","title":"神奇數字盒","prompt":"機器先把數字加 5，再乘以 2。輸出 26，原本輸入多少？","type":"choice","options":["6","8","10","13"],"answer":1,"hint":"倒著做：先除以 2，再減 5。","why":"26 ÷ 2 = 13，13 − 5 = 8。"},
+  {"id":"m38","level":3,"skill":"周長推理","title":"正方形圍欄","prompt":"正方形花圃每邊長 6 公尺，圍住四周需要幾公尺？","type":"choice","options":["12 公尺","18 公尺","24 公尺","36 公尺"],"answer":2,"hint":"正方形有四條一樣長的邊。","why":"6 × 4 = 24 公尺。"}
+);
+
+BANK.pattern.push(
+  {"id":"p31","level":1,"skill":"交替規律","title":"貓咪腳印","prompt":"🐾 ⭐ 🐾 ⭐ 🐾 ？下一個圖案是？","type":"choice","options":["🐾","⭐","🌙","🍎"],"answer":1,"hint":"兩種圖案輪流出現。","why":"腳印和星星交替，下一個是星星。"},
+  {"id":"p32","level":1,"skill":"數字規律","title":"往前加三","prompt":"5、8、11、14、？","type":"choice","options":["15","16","17","18"],"answer":2,"hint":"每次增加相同的數字。","why":"每次加 3，14 + 3 = 17。"},
+  {"id":"p33","level":1,"skill":"圖形數量","title":"一格多一個","prompt":"第一組有 1 個圓，第二組 2 個，第三組 3 個。第四組有幾個？","type":"choice","options":["2 個","3 個","4 個","5 個"],"answer":2,"hint":"每組比前一組多 1 個。","why":"下一組有 4 個。"},
+  {"id":"p34","level":2,"skill":"找出不同規律","title":"哪個不一樣？","prompt":"哪一串不是每次加 2？","type":"choice","options":["2、4、6、8","1、3、5、7","4、6、8、11","10、12、14、16"],"answer":2,"hint":"檢查相鄰數字的差。","why":"第三串最後從 8 變成 11，加了 3。"},
+  {"id":"p35","level":2,"skill":"雙重規律","title":"數字與星星","prompt":"1 ⭐、2 ⭐⭐、3 ⭐⭐⭐，下一組是 4 和幾顆星星？","type":"choice","options":["2 顆","3 顆","4 顆","5 顆"],"answer":2,"hint":"數字和星星數量相同。","why":"第四組有 4 顆星星。"},
+  {"id":"p36","level":2,"skill":"規律反推","title":"找出跳躍方式","prompt":"3、6、12、24、？","type":"choice","options":["30","36","42","48"],"answer":3,"hint":"每次不是加固定數，而是倍增。","why":"每次乘以 2，24 × 2 = 48。"},
+  {"id":"p37","level":3,"skill":"規律組合","title":"兩種跳法","prompt":"2、5、9、12、16、19、？","type":"choice","options":["21","22","23","24"],"answer":2,"hint":"差距輪流是 +3、+4。","why":"下一次加 4，19 + 4 = 23。"},
+  {"id":"p38","level":3,"skill":"找規則錯誤","title":"哪個數字放錯了？","prompt":"規則是每次加 4：6、10、14、19、22。哪個不符合？","type":"choice","options":["10","14","19","22"],"answer":2,"hint":"算出每次加 4 應得到的序列。","why":"正確應是 6、10、14、18、22，因此 19 不符合。"}
+);
+
+BANK.logic.push(
+  {"id":"g31","level":1,"skill":"條件分類","title":"哪些是水果？","prompt":"哪個最適合放進水果籃？","type":"choice","options":["蘋果","胡蘿蔔","鉛筆","湯匙"],"answer":0,"hint":"先想哪些是水果。","why":"蘋果是水果。"},
+  {"id":"g32","level":1,"skill":"條件分類","title":"會游泳的動物","prompt":"哪一個動物通常能在水中游泳？","type":"choice","options":["金魚","麻雀","兔子","蝴蝶"],"answer":0,"hint":"想想看哪個動物生活在水中。","why":"金魚能在水中游泳。"},
+  {"id":"g33","level":1,"skill":"順序推理","title":"排隊的小朋友","prompt":"小樂排在小安後面，小安排在小晴後面。誰最前面？","type":"choice","options":["小樂","小安","小晴"],"answer":2,"hint":"把三個人的順序排出來。","why":"順序是小晴、小安、小樂。"},
+  {"id":"g34","level":2,"skill":"排除法","title":"找不到的物品","prompt":"鉛筆盒裡有鉛筆、橡皮擦和尺。哪個不在鉛筆盒裡？","type":"choice","options":["鉛筆","橡皮擦","尺","湯匙"],"answer":3,"hint":"對照題目列出的物品。","why":"湯匙沒有出現在清單中。"},
+  {"id":"g35","level":2,"skill":"多條件推理","title":"神祕小動物","prompt":"小動物有四條腿、會喵喵叫，而且喜歡抓老鼠。最可能是哪一種？","type":"choice","options":["狗","貓","兔子","鴨子"],"answer":1,"hint":"三個線索都要符合。","why":"貓符合這些線索。"},
+  {"id":"g36","level":2,"skill":"排序推理","title":"誰最後到？","prompt":"小宇比小美早到，小美比小傑早到。誰最後到？","type":"choice","options":["小宇","小美","小傑"],"answer":2,"hint":"把到達順序由早到晚排好。","why":"小宇、小美、小傑，所以小傑最後到。"},
+  {"id":"g37","level":3,"skill":"條件順序","title":"三個任務","prompt":"先閱讀，再做數學；手作要在數學之後。哪個順序符合？","type":"choice","options":["數學→閱讀→手作","閱讀→數學→手作","閱讀→手作→數學","手作→閱讀→數學"],"answer":1,"hint":"閱讀要在數學前，手作要在數學後。","why":"閱讀→數學→手作符合兩個條件。"},
+  {"id":"g38","level":3,"skill":"排除推理","title":"找出唯一可能","prompt":"球不在 1 號或 3 號盒，也不在 4 號盒。球在哪個盒子？","type":"choice","options":["1 號","2 號","3 號","4 號"],"answer":1,"hint":"把被排除的盒子逐一刪掉。","why":"只剩 2 號盒。"}
+);
+
+BANK.life.push(
+  {"id":"s31","level":1,"skill":"生活順序","title":"出門前的準備","prompt":"要去上學，哪件事最適合在出門前完成？","type":"choice","options":["整理好書包","到校後才找書","把鞋子藏起來","忘記帶作業"],"answer":0,"hint":"出門前先準備好什麼比較安心？","why":"整理書包能確認物品帶齊。"},
+  {"id":"s32","level":1,"skill":"安全判斷","title":"走路過馬路","prompt":"走到斑馬線，最安全的做法是？","type":"choice","options":["先停下，左右查看並確認車輛停讓","邊跑邊看手機","看到朋友就衝過去","只看一邊就走"],"answer":0,"hint":"過馬路前要先停下並確認安全。","why":"停看聽並確認車輛停讓後再通過。"},
+  {"id":"s33","level":1,"skill":"工具選擇","title":"修好紙張","prompt":"紙張撕開一小角，想把它黏回去，最適合用什麼？","type":"choice","options":["膠水或膠帶","湯匙","牙刷","水杯"],"answer":0,"hint":"選擇能把紙黏合的工具。","why":"膠水或膠帶能固定紙張。"},
+  {"id":"s34","level":2,"skill":"時間安排","title":"安排下午活動","prompt":"下午 4 點要上課，從家到教室要 15 分鐘。最晚幾點出門？","type":"choice","options":["3:30","3:45","4:00","4:15"],"answer":1,"hint":"從上課時間往前算 15 分鐘。","why":"4:00 − 15 分鐘 = 3:45。"},
+  {"id":"s35","level":2,"skill":"問題解決","title":"停電了怎麼辦？","prompt":"晚上突然停電，家裡有大人陪同。哪個做法比較安全？","type":"choice","options":["使用手電筒照明，避免摸黑走動","自己點蠟燭玩","跑到樓梯間找電","把插頭全部拔來拔去"],"answer":0,"hint":"選擇安全、容易看清環境的方法。","why":"使用手電筒照明並聽從大人指示。"},
+  {"id":"s36","level":2,"skill":"生活規劃","title":"帶哪些東西？","prompt":"要去公園野餐，天氣晴朗，可能會玩球。哪一組最適合？","type":"choice","options":["水壺、帽子、球","厚外套、雪鏟、雨靴","鍋子、枕頭、剪刀","魚缸、書架、電風扇"],"answer":0,"hint":"考慮天氣和活動內容。","why":"水壺、帽子和球都符合野餐需求。"},
+  {"id":"s37","level":3,"skill":"路線與時間","title":"哪條路比較快？","prompt":"路線甲走 5 分鐘再走 6 分鐘；路線乙走 8 分鐘。哪條比較快？","type":"choice","options":["路線甲","路線乙","一樣快","無法比較"],"answer":1,"hint":"把路線甲的兩段時間加起來。","why":"甲需 11 分鐘，乙需 8 分鐘，因此乙較快。"},
+  {"id":"s38","level":3,"skill":"資源分配","title":"分享材料","prompt":"有 18 張色紙，要平均分給 3 組。每組幾張？","type":"choice","options":["5 張","6 張","7 張","9 張"],"answer":1,"hint":"平均分成 3 組。","why":"18 ÷ 3 = 6 張。"}
+);
+
+BANK.space.push(
+  {"id":"x31","level":1,"skill":"方向辨識","title":"小貓往哪走？","prompt":"小貓面向北方，向右轉一次，現在面向哪裡？","type":"choice","options":["北","南","東","西"],"answer":2,"hint":"面向北方時，右手邊是哪個方向？","why":"面向北方右轉會朝東。"},
+  {"id":"x32","level":1,"skill":"方格移動","title":"機器人走三格","prompt":"機器人向右走 2 格，再向左走 1 格，最後離起點幾格？","type":"choice","options":["1 格","2 格","3 格","4 格"],"answer":0,"hint":"向左走會退回一格。","why":"2 格向右再退回 1 格，離起點 1 格。"},
+  {"id":"x33","level":1,"skill":"形狀辨識","title":"哪個有四個角？","prompt":"哪個圖形有四個角？","type":"choice","options":["圓形","三角形","正方形","橢圓形"],"answer":2,"hint":"數一數每個圖形的角。","why":"正方形有四個角。"},
+  {"id":"x34","level":2,"skill":"位置關係","title":"書在哪裡？","prompt":"書在桌子上，鉛筆在書的右邊。鉛筆在哪裡？","type":"choice","options":["桌子下","書的左邊","書的右邊","椅子後面"],"answer":2,"hint":"找出鉛筆相對於書的位置。","why":"題目已說鉛筆在書的右邊。"},
+  {"id":"x35","level":2,"skill":"路徑反推","title":"走回起點","prompt":"小兔向北走 3 格，再向東走 2 格。要回到起點，第一步應往哪個方向？","type":"choice","options":["南","北","東","西"],"answer":3,"hint":"先回到原本的東西位置，需向西。","why":"第一步向西回到原本的東西位置，接著再向南。"},
+  {"id":"x36","level":2,"skill":"鏡像觀察","title":"鏡子裡的箭頭","prompt":"把向右的箭頭 → 放在鏡子前，鏡像最可能看起來朝哪邊？","type":"choice","options":["← 向左","→ 向右","↑ 向上","↓ 向下"],"answer":0,"hint":"鏡子會讓左右方向看起來相反。","why":"向右箭頭的鏡像會呈現向左。"},
+  {"id":"x37","level":3,"skill":"路線計算","title":"兩條路走幾格？","prompt":"路線甲向右 4 格、向上 3 格；路線乙向右 3 格、向上 4 格。兩條路各走幾格？","type":"choice","options":["甲 7 格、乙 7 格","甲 6 格、乙 7 格","甲 7 格、乙 8 格","甲 8 格、乙 7 格"],"answer":0,"hint":"把每條路的兩段格數分別相加。","why":"甲 4+3=7 格；乙 3+4=7 格。"},
+  {"id":"x38","level":3,"skill":"位置與座標","title":"找到寶藏","prompt":"寶藏在起點向右 3 格、向上 2 格的位置。哪個描述正確？","type":"choice","options":["起點左上方","起點右上方","起點右下方","起點正下方"],"answer":1,"hint":"先判斷左右，再判斷上下。","why":"向右是右方，向上是上方，因此在右上方。"}
+);
+
+BANK.data.push(
+  {"id":"d31","level":1,"skill":"數量比較","title":"哪一堆最多？","prompt":"貼紙數量：小安 5 張、小晴 8 張、小樂 6 張。誰最多？","type":"choice","options":["小安","小晴","小樂"],"answer":1,"hint":"比較三個數字。","why":"8 張最多，所以是小晴。"},
+  {"id":"d32","level":1,"skill":"圖表讀取","title":"最少的水果票","prompt":"蘋果 4 票、香蕉 7 票、橘子 3 票。哪種水果票數最少？","type":"choice","options":["蘋果","香蕉","橘子"],"answer":2,"hint":"找出最小的票數。","why":"橘子只有 3 票，是最少的。"},
+  {"id":"d33","level":1,"skill":"資料排序","title":"由少到多","prompt":"數量是 2、5、3。由少到多應該怎麼排？","type":"choice","options":["2、3、5","5、3、2","3、2、5","2、5、3"],"answer":0,"hint":"先找最小，再找中間，最後找最大。","why":"由少到多是 2、3、5。"},
+  {"id":"d34","level":2,"skill":"時間判讀","title":"哪個活動最久？","prompt":"畫畫 10 分鐘、閱讀 15 分鐘、拼圖 8 分鐘。哪個活動最久？","type":"choice","options":["畫畫","閱讀","拼圖"],"answer":1,"hint":"比較活動時間。","why":"閱讀 15 分鐘，是三項中最久的。"},
+  {"id":"d35","level":2,"skill":"表格計算","title":"回收小隊","prompt":"星期一回收 12 個瓶子，星期二 15 個，星期三 9 個。三天共回收多少個？","type":"choice","options":["26 個","34 個","36 個","39 個"],"answer":2,"hint":"把三天的數量加起來。","why":"12 + 15 + 9 = 36 個。"},
+  {"id":"d36","level":2,"skill":"資料比較","title":"差幾票？","prompt":"畫畫 14 票、唱歌 9 票。畫畫比唱歌多幾票？","type":"choice","options":["3 票","4 票","5 票","6 票"],"answer":2,"hint":"用較多的票數減較少的。","why":"14 − 9 = 5 票。"},
+  {"id":"d37","level":3,"skill":"資料整合","title":"誰讀得最多？","prompt":"閱讀紀錄：週一 12 頁、週二 18 頁、週三 15 頁。三天總共讀幾頁？","type":"choice","options":["35 頁","40 頁","45 頁","48 頁"],"answer":2,"hint":"將三天頁數相加。","why":"12 + 18 + 15 = 45 頁。"},
+  {"id":"d38","level":3,"skill":"判讀結論","title":"哪個說法正確？","prompt":"故事書 16 本、科普書 12 本、漫畫 20 本。哪個說法正確？","type":"choice","options":["故事書最多","科普書比故事書多","漫畫最多","三類一樣多"],"answer":2,"hint":"逐一用數字檢查選項。","why":"漫畫 20 本，比 16 本和 12 本都多。"}
+);
+
+BANK.science.push(
+  {"id":"c31","level":1,"skill":"動物觀察","title":"誰需要水？","prompt":"下面哪個生物需要水才能維持生命？","type":"choice","options":["小魚","玩具車","石頭","鉛筆"],"answer":0,"hint":"想想哪些是生物。","why":"小魚是生物，需要水和適合的環境生活。"},
+  {"id":"c32","level":1,"skill":"植物觀察","title":"葉子有什麼用？","prompt":"植物的葉子通常能幫助植物做什麼？","type":"choice","options":["吸收光，製造養分","讓植物走路","把土壤變成石頭","發出聲音"],"answer":0,"hint":"植物會利用陽光、水和空氣製造養分。","why":"葉子是植物進行光合作用的重要部位。"},
+  {"id":"c33","level":1,"skill":"物質與材料","title":"哪個會被磁鐵吸？","prompt":"一般磁鐵最容易吸引下面哪一種物品？","type":"choice","options":["鐵釘","木棒","橡皮擦","塑膠尺"],"answer":0,"hint":"磁鐵能吸引某些金屬。","why":"鐵釘含有鐵，通常會被磁鐵吸引。"},
+  {"id":"c34","level":2,"skill":"天氣觀察","title":"雲變黑了","prompt":"天空出現厚厚的黑雲，可能代表什麼天氣變化？","type":"choice","options":["可能快下雨","一定會下雪","馬上變晴天","晚上一定有星星"],"answer":0,"hint":"黑雲可能帶來降雨，但不是百分之百。","why":"厚雲常和降雨有關，應觀察天氣並做好準備。"},
+  {"id":"c35","level":2,"skill":"公平實驗","title":"比較哪個吸水？","prompt":"想比較兩種紙的吸水量，哪個做法比較公平？","type":"choice","options":["同樣大小的紙、相同滴數的水","一張用 2 滴，另一張用 10 滴","一張揉皺，另一張不揉","每張紙放在不同地方"],"answer":0,"hint":"除了紙的種類，其他條件盡量相同。","why":"固定紙張大小和水滴數，才能公平比較。"},
+  {"id":"c36","level":2,"skill":"因果推論","title":"影子變長了","prompt":"下午太陽位置逐漸降低，旗杆影子通常會怎樣？","type":"choice","options":["可能變長","一定消失","變成彩虹","永遠一樣長"],"answer":0,"hint":"影子的長短和光源位置有關。","why":"太陽位置較低時，物體影子通常會變長。"},
+  {"id":"c37","level":3,"skill":"控制變因","title":"植物長得快嗎？","prompt":"想比較植物在不同光照下的生長，哪個設計較合理？","type":"choice","options":["同種植物、相同水量和土壤，只改變光照","同時換植物、土壤和水量","不記錄只看一次","只問大家猜哪盆長得快"],"answer":0,"hint":"一次只改變主要條件，其他條件保持相同。","why":"固定植物種類、水量和土壤，只改變光照。"},
+  {"id":"c38","level":3,"skill":"觀察與紀錄","title":"讓結果更可靠","prompt":"想知道哪種紙飛機飛得遠，哪個做法最可靠？","type":"choice","options":["每種折法試飛多次並記錄距離","每種只飛一次就決定","每次換不同投擲者和場地","只選最漂亮的紙飛機"],"answer":0,"hint":"重複測試並記錄，可以減少偶然影響。","why":"多次測量並盡量固定投擲方式和場地，結果較可靠。"}
+);
+
 function chineseNumberToArabic(value){
   const str=String(value||'').trim();if(/^\d+(\.\d+)?$/.test(str))return String(Number(str));
   const digit={'零':0,'〇':0,'一':1,'二':2,'兩':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9};
