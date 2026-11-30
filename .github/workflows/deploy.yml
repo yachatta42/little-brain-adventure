@@ -45,13 +45,17 @@ jobs:
           print('HTML checks OK: 410 unique IDs, eight category totals, immediate mastery tracking.')
           PY
           python - <<'PY'
+          import re
           from pathlib import Path
           html = Path('index.html').read_text(encoding='utf-8')
           bank_start = html.index('const BANK = {')
           bank_end = html.index('const CATS=[', bank_start)
           answer_start = html.index('function chineseNumberToArabic')
           answer_end = html.index('function checkAnswer', answer_start)
-          audit = html[bank_start:bank_end] + '\n' + html[answer_start:answer_end] + r'''
+          appended = re.findall(r"BANK\.(\w+)\.push\(\s*([\s\S]*?)\n\);", html[bank_end:answer_start])
+          assert len(appended) == 8, f'Expected 8 appended category blocks, found {len(appended)}'
+          bank_source = html[bank_start:bank_end] + '\n' + ''.join(f'BANK.{key}.push(\n{body}\n);\n' for key,body in appended)
+          audit = bank_source + '\n' + html[answer_start:answer_end] + r'''
           const all = Object.values(BANK).flat();
           const expected = {language:60,math:50,pattern:50,logic:50,life:50,space:50,data:50,science:50};
           for (const [key,count] of Object.entries(expected)) {
